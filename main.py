@@ -13,11 +13,12 @@ from database import engine, Base, get_db
 import models
 import copias
 
+import monitor
 from agentes import memoria
 from routes import supervisor, operario, incidencias, sincronizacion, agentes
 
 CARPETA_STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s · %(message)s")
+monitor.configurar_registro()       # CIM_LOG_JSON=1 para registro en JSON; CIM_LOG_NIVEL=DEBUG para ver cada petición
 log = logging.getLogger("cim")
 
 Base.metadata.create_all(bind=engine)
@@ -76,6 +77,10 @@ app = FastAPI(
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
 
+# Cuenta peticiones, mide tiempos y registra errores (ver monitor.py y /api/v1/metricas)
+app.middleware("http")(monitor.medir)
+
+
 @app.middleware("http")
 async def cabeceras_cache(request: Request, call_next):
     """La interfaz se revalida siempre (respuesta 304 si no ha cambiado): tras actualizar
@@ -96,6 +101,8 @@ app.include_router(incidencias.router)
 app.include_router(sincronizacion.router)
 # Agentes de IA (Ollama): revisor, plan diario y su memoria
 app.include_router(agentes.router)
+# Monitorización: /api/v1/salud y /api/v1/metricas
+app.include_router(monitor.router)
 
 # Interfaz: static/index.html en «/» y sus ficheros (css/, js/). Va al final para
 # que las rutas de la API tengan prioridad. La interfaz antigua sigue en

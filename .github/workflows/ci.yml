@@ -1,0 +1,54 @@
+# Integración continua: cada vez que se sube un cambio, GitHub comprueba solo
+# que CIM sigue funcionando. Si algo falla, aparece una cruz roja en el cambio.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Revisar el código (ruff)
+        run: ruff check .
+      - name: Tests
+        run: pytest
+
+  docker:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen
+        run: docker build -t cim:ci .
+      - name: Arrancar y comprobar la salud
+        run: |
+          docker run -d --name cim -p 8000:8000 cim:ci
+          for i in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:8000/api/v1/salud; then echo; exit 0; fi
+            sleep 1
+          done
+          docker logs cim
+          exit 1

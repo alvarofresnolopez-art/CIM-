@@ -1,0 +1,18 @@
+# Configuración de las herramientas de calidad (tests y revisor de código).
+# Las dependencias del programa siguen en requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["dist", "static", "movil"]
+
+[tool.ruff.lint]
+# Solo lo que de verdad son fallos: errores de sintaxis, nombres sin definir,
+# imports que no se usan y comparaciones mal hechas. El estilo no se toca.
+select = ["E9", "F63", "F7", "F82", "F401", "F811", "F821", "F841", "B006", "B008"]
+ignore = ["B008"]   # FastAPI usa Query(...) y File(...) como valor por defecto a propósito

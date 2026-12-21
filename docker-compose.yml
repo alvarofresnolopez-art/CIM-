@@ -1,0 +1,32 @@
+# CIM con su IA local (Ollama) en un solo comando:
+#
+#   docker compose up -d                       arranca CIM y Ollama
+#   docker compose exec ollama ollama pull llama3.2    (solo la primera vez)
+#
+# Abre http://localhost:8000
+# Para usar CIM sin Ollama:   docker compose up -d cim
+services:
+  cim:
+    build: .
+    image: cim:latest
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      # CIM_PROVEEDOR: claude          # o openai (ver agentes/ia.py)
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    volumes:
+      - cim-datos:/datos
+    restart: unless-stopped
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-modelos:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  cim-datos:
+  ollama-modelos:

@@ -21,6 +21,8 @@ Abre <http://127.0.0.1:8000>. Cuentas de demostración (contraseña `demo`; en l
 | `jpuig` | Administrador | Sistema |
 | `lsanz` | Auditora | Inicio, solo lectura |
 
+Con Docker: `docker compose up -d` (CIM y Ollama). Tests, CI, Docker y monitorización se explican en [DESARROLLO.md](DESARROLLO.md).
+
 Sin servidor también funciona: `python tools/construir_demo.py` genera `dist/demo.html`, un único fichero que se abre con doble clic.
 
 ## Cómo está hecho

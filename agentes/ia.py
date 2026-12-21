@@ -35,6 +35,7 @@ import hashlib
 import json
 import os
 import threading
+import time
 import urllib.error
 import urllib.request
 from collections import OrderedDict
@@ -102,29 +103,48 @@ def preguntar_ia(sistema: str, datos: dict, esquema: dict, usar_cache: bool = Tr
     if usar_cache:
         r = _de_cache(clave)
         if r is not None:
+            _anotar("cache")
             return dict(r)
 
-    if not _cola.acquire(timeout=TIEMPO_MAX):
-        raise ErrorIA(f"La IA está ocupada: hay más de {PARALELO} preguntas esperando desde hace {int(TIEMPO_MAX)} s")
+    t0 = time.perf_counter()
     try:
-        if PROVEEDOR == "claude":
-            respuesta = _preguntar_claude(sistema, datos, esquema)
-        elif PROVEEDOR == "openai":
-            respuesta = _preguntar_openai(sistema, datos, esquema)
-        else:
-            respuesta = _preguntar_ollama(sistema, datos, esquema)
-    finally:
-        _cola.release()
-
-    if not isinstance(respuesta, dict):
-        raise ErrorIA("La IA no ha devuelto un JSON válido")
-    faltan = [c for c in esquema.get("required", []) if c not in respuesta]
-    if faltan:
-        raise ErrorIA(f"A la respuesta de la IA le faltan campos: {faltan}")
+        respuesta = _preguntar(sistema, datos, esquema)
+        if not isinstance(respuesta, dict):
+            raise ErrorIA("La IA no ha devuelto un JSON válido")
+        faltan = [c for c in esquema.get("required", []) if c not in respuesta]
+        if faltan:
+            raise ErrorIA(f"A la respuesta de la IA le faltan campos: {faltan}")
+    except ErrorIA:
+        _anotar("error", time.perf_counter() - t0)
+        raise
+    _anotar("ok", time.perf_counter() - t0)
 
     _a_cache_memoria(clave, respuesta)
     memoria.cache_guardar(clave, MODELO, respuesta)
     return dict(respuesta)
+
+
+def _preguntar(sistema: str, datos: dict, esquema: dict) -> dict:
+    """Pasa por la cola (como mucho PARALELO a la vez) y llama al proveedor configurado."""
+    if not _cola.acquire(timeout=TIEMPO_MAX):
+        raise ErrorIA(f"La IA está ocupada: hay más de {PARALELO} preguntas esperando desde hace {int(TIEMPO_MAX)} s")
+    try:
+        if PROVEEDOR == "claude":
+            return _preguntar_claude(sistema, datos, esquema)
+        if PROVEEDOR == "openai":
+            return _preguntar_openai(sistema, datos, esquema)
+        return _preguntar_ollama(sistema, datos, esquema)
+    finally:
+        _cola.release()
+
+
+def _anotar(resultado: str, segundos: float = 0.0) -> None:
+    """Cuenta la pregunta en las métricas (/api/v1/metricas). Nunca hace fallar a la IA."""
+    try:
+        import monitor
+        monitor.anotar_ia(resultado, segundos)
+    except Exception:
+        pass
 
 
 # ---------------------------------------------------------------------
