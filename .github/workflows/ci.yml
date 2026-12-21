@@ -48,6 +48,9 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Instalar dependencias y Chromium
         run: |
+          # El repositorio apt de Microsoft que trae la imagen de GitHub responde 403
+          # y hace fallar el apt-get update que necesita Playwright; CIM no lo usa.
+          sudo grep -rl packages.microsoft.com /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
           pip install -r requirements-e2e.txt
           python -m playwright install --with-deps chromium
       - name: Usar CIM en el navegador (login, pestañas, PDA, sincronización)
