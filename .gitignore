@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datos locales (nunca al repositorio)
+almacen.db
+almacen.db-*
+*.db
+copias/
+.env
+
+# Ficheros generados
+ejemplo_seur.txt
+dist/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

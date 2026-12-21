@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Logístico - Panel de Gestión de Almacén</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-inner: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-color: #475569;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { margin: 0; padding: 24px; background-color: var(--bg-color); color: var(--text-main); }
+
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 24px; 
+            background: var(--card-bg);
+            padding: 18px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        header h1 { margin: 0; font-size: 22px; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        header .status-tag { background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; border: 1px solid var(--success); }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--card-bg); padding: 18px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .kpi-title { font-size: 12px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; }
+        .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--text-main); }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .tab-btn { 
+            padding: 10px 18px; 
+            font-size: 14px; 
+            font-weight: 600; 
+            border: none; 
+            background: transparent; 
+            color: var(--text-muted); 
+            border-radius: 6px; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn:hover { background: var(--card-bg); color: var(--text-main); }
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .grid-2 { display: grid; grid-template-columns: 380px 1fr; gap: 24px; }
+        @media(max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 10px; }
+        .card h3 { margin-top: 0; margin-bottom: 16px; font-size: 16px; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 8px 10px; 
+            background: var(--card-inner); 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            color: var(--text-main); 
+            font-size: 13px;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+        button.btn-primary { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 11px; 
+            font-weight: 600; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            width: 100%; 
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        button.btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-action { padding: 6px 12px; font-size: 12px; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; transition: opacity 0.2s; }
+        .btn-action:hover { opacity: 0.85; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-refresh { background: var(--card-inner); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; margin-bottom: 14px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background: var(--card-inner); color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+        tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+        .badge { padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 11px; text-transform: uppercase; display: inline-block; }
+        .badge-alta, .badge-critica { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--danger); }
+        .badge-media { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid var(--warning); }
+        .badge-baja { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--success); }
+        
+        .badge-libre { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .badge-ocupado { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .badge-no_trabajando { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📦 Sistema Logístico de Almacén</h1>
+        <div class="status-tag">● Base de Datos Conectada</div>
+    </header>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Tareas Activas</div>
+            <div class="kpi-value" id="kpi-tareas">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Personal Disponible</div>
+            <div class="kpi-value" id="kpi-personal">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Incidencias Abiertas</div>
+            <div class="kpi-value" id="kpi-incidencias">0</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'supervisor-tareas')">📋 Supervisor: Tareas</button>
+        <button class="tab-btn" onclick="openTab(event, 'supervisor-personal')">👥 Supervisor: Personal</button>
+        <button class="tab-btn" onclick="openTab(event, 'vista-operario')">👷 Vista Operario</button>
+        <button class="tab-btn" onclick="openTab(event, 'gestion-incidencias')">⚠️ Incidencias</button>
+    </div>
+
+    <div id="supervisor-tareas" class="tab-content active">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Asignar Tareas y Paquete</h3>
+                <form onsubmit="crearTarea(event)">
+                    <div class="form-group">
+                        <label>Operario Asignado</label>
+                        <input type="text" id="tar-trabajador" required placeholder="Ej: Carlos">
+                    </div>
+                    <div class="form-group">
+                        <label>Código del Paquete / Tracking</label>
+                        <input type="text" id="tar-codigo-paquete" placeholder="Ej: PKG-8821">
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación / Zona Almacén</label>
+                        <input type="text" id="tar-zona" placeholder="Ej: Pasillo B - Estantería 4">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso (kg)</label>
+                        <input type="number" step="0.1" id="tar-peso" placeholder="Ej: 12.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Destino / Muelle</label>
+                        <input type="text" id="tar-destino" placeholder="Ej: Muelle 2 / Barcelona">
+                    </div>
+                    <div class="form-group">
+                        <label>Instrucción / Consigna</label>
+                        <textarea id="tar-consigna" rows="2" required placeholder="Ej: Mover paquete al muelle"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="tar-prioridad">
+                            <option value="ALTA">ALTA</option>
+                            <option value="MEDIA" selected>MEDIA</option>
+                            <option value="BAJA">BAJA</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar y Enviar Tarea</button>
+                </form>
+            </div>
+            <div class="card">
+                <button class="btn-refresh" onclick="cargarTareasSupervisor()">🔄 Actualizar Tabla</button>
+                <div id="tabla-tareas-supervisor">Cargando...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="supervisor-personal" class="tab-content">
+        <div class="card">
+            <button class="btn-refresh" onclick="cargarPersonalSupervisor()">🔄 Actualizar Estados</button>
+            <div id="tabla-personal-supervisor">Cargando...</div>
+        </div>
+    </div>
+
+    <div id="vista-operario" class="tab-content">
+        <div class="card" style="max-width: 450px; margin-bottom: 20px;">
+            <h3>Identificación del Operario</h3>
+            <div class="form-group">
+                <label>Nombre de Operario</label>
+                <input type="text" id="nombre-operario" placeholder="Ej: Carlos" onkeyup="cargarTareasOperario()">
+            </div>
+        </div>
+        <div class="card">
+            <h3>Mis Tareas Asignadas</h3>
+            <div id="tabla-tareas-operario">Ingrese su nombre arriba para consultar sus tareas.</div>
+        </div>
+    </div>
+
+    <div id="gestion-incidencias" class="tab-content">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Reportar Incidencia</h3>
+                <form onsubmit="crearIncidencia(event)">
+                    <div class="form-group">
+                        <label>Reportado Por</label>
+                        <input type="text" id="inc-reportada-por" required placeholder="Nombre del trabajador">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Problema</label>
+                        <select id="inc-tipo">
+                            <option value="FALTA_MERCANCIA">Falta de Mercancía</option>
+                            <option value="PASILLO_BLOQUEADO">Pasillo Bloqueado</option>
+                            <option value="MAQUINA_AVERIADA">Máquina Averiada</option>
+                            <option value="PRODUCTO_INCORRECTO">Producto Incorrecto</option>
+                            <option value="PRODUCTO_MAL_UBICADO">Producto Mal Ubicado</option>
+                            <option value="PROBLEMA_SEGURIDAD">Problema de Seguridad</option>
+                            <option value="OTRO">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción del Incidente</label>
+                        <textarea id="inc-descripcion" rows="3" required placeholder="Detalles de la incidencia"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="inc-prioridad">
+                            <option value="ALTA">ALTA</option>
+                            <option value="MEDIA" selected>MEDIA</option>
+                            <option value="BAJA">BAJA</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar Incidencia</button>
+                </form>
+            </div>
+            <div class="card">
+                <button class="btn-refresh" onclick="cargarIncidencias()">🔄 Actualizar Lista</button>
+                <div id="tabla-incidencias">Cargando...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+
+            if (tabId === 'supervisor-tareas') cargarTareasSupervisor();
+            if (tabId === 'supervisor-personal') cargarPersonalSupervisor();
+            if (tabId === 'vista-operario') cargarTareasOperario();
+            if (tabId === 'gestion-incidencias') cargarIncidencias();
+        }
+
+        async function actualizarKPIs() {
+            try {
+                const [resTar, resPer, resInc] = await Promise.all([
+                    fetch('/supervisor/tareas'),
+                    fetch('/supervisor/trabajadores'),
+                    fetch('/supervisor/incidencias')
+                ]);
+
+                const tareas = await resTar.json();
+                const personal = await resPer.json();
+                const incidencias = await resInc.json();
+
+                document.getElementById('kpi-tareas').innerText = tareas.filter(t => t.estado !== 'COMPLETADA').length;
+                document.getElementById('kpi-personal').innerText = personal.filter(p => p.disposicion === 'LIBRE').length;
+                document.getElementById('kpi-incidencias').innerText = incidencias.filter(i => i.estado !== 'RESUELTA').length;
+            } catch(e) {
+                console.error("Error al actualizar KPIs", e);
+            }
+        }
+
+        async function cargarTareasSupervisor() {
+            const res = await fetch('/supervisor/tareas');
+            const tareas = await res.json();
+            let html = `<table><tr><th>ID</th><th>Paquete</th><th>Operario</th><th>Ubicación / Destino</th><th>Consigna</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr>`;
+            tareas.forEach(t => {
+                const pkg = t.codigo_paquete ? `<b>${t.codigo_paquete}</b> (${t.peso_kg || '-'} kg)` : '-';
+                const ubi = t.zona_almacen ? `${t.zona_almacen} → ${t.destino || 'S/N'}` : '-';
+
+                html += `<tr>
+                    <td>#${t.id}</td>
+                    <td>${pkg}</td>
+                    <td><b>${t.asignado_a}</b></td>
+                    <td><small>${ubi}</small></td>
+                    <td>${t.consigna}</td>
+                    <td><span class="badge badge-${t.prioridad.toLowerCase()}">${t.prioridad}</span></td>
+                    <td><b>${t.estado}</b></td>
+                    <td><button class="btn-action btn-danger" onclick="cancelarTarea(${t.id})">Eliminar</button></td>
+                </tr>`;
+            });
+            html += '</table>';
+            document.getElementById('tabla-tareas-supervisor').innerHTML = html;
+            actualizarKPIs();
+        }
+
+        async function crearTarea(e) {
+            e.preventDefault();
+            const trab = document.getElementById('tar-trabajador').value;
+            const cons = document.getElementById('tar-consigna').value;
+            const prio = document.getElementById('tar-prioridad').value;
+            const pkg = document.getElementById('tar-codigo-paquete').value;
+            const zona = document.getElementById('tar-zona').value;
+            const peso = document.getElementById('tar-peso').value;
+            const dest = document.getElementById('tar-destino').value;
+
+            let url = `/supervisor/tareas?trabajador=${encodeURIComponent(trab)}&consigna=${encodeURIComponent(cons)}&prioridad=${prio}`;
+            if (pkg) url += `&codigo_paquete=${encodeURIComponent(pkg)}`;
+            if (zona) url += `&zona_almacen=${encodeURIComponent(zona)}`;
+            if (peso) url += `&peso_kg=${peso}`;
+            if (dest) url += `&destino=${encodeURIComponent(dest)}`;
+
+            await fetch(url, { method: 'POST' });
+
+            document.getElementById('tar-consigna').value = '';
+            document.getElementById('tar-codigo-paquete').value = '';
+            document.getElementById('tar-zona').value = '';
+            document.getElementById('tar-peso').value = '';
+            document.getElementById('tar-destino').value = '';
+            cargarTareasSupervisor();
+        }
+
+        async function cancelarTarea(id) {
+            if(confirm('¿Desea eliminar la tarea #' + id + '?')) {
+                await fetch(`/supervisor/tareas/${id}`, { method: 'DELETE' });
+                cargarTareasSupervisor();
+            }
+        }
+
+        async function cargarPersonalSupervisor() {
+            const res = await fetch('/supervisor/trabajadores');
+            const personal = await res.json();
+            let html = `<table><tr><th>Trabajador</th><th>Disposición</th><th>Tarea Actual</th><th>Cambio Manual</th></tr>`;
+            personal.forEach(p => {
+                html += `<tr>
+                    <td><b>${p.nombre}</b></td>
+                    <td><span class="badge badge-${p.disposicion.toLowerCase()}">${p.disposicion}</span></td>
+                    <td>${p.tarea_actual || '-'}</td>
+                    <td>
+                        <select onchange="cambiarDisposicion('${p.nombre}', this.value)">
+                            <option value="">-- Cambiar --</option>
+                            <option value="LIBRE">LIBRE</option>
+                            <option value="OCUPADO">OCUPADO</option>
+                            <option value="NO_TRABAJANDO">NO_TRABAJANDO</option>
+                        </select>
+                    </td>
+                </tr>`;
+            });
+            html += '</table>';
+            document.getElementById('tabla-personal-supervisor').innerHTML = html;
+            actualizarKPIs();
+        }
+
+        async function cambiarDisposicion(nombre, nuevaDisp) {
+            if(!nuevaDisp) return;
+            await fetch(`/supervisor/trabajadores/${encodeURIComponent(nombre)}/disposicion?nueva_disposicion=${nuevaDisp}`, {
+                method: 'PATCH'
+            });
+            cargarPersonalSupervisor();
+        }
+
+        async function cargarTareasOperario() {
+            const nombre = document.getElementById('nombre-operario').value;
+            if(!nombre) {
+                document.getElementById('tabla-tareas-operario').innerHTML = "Ingrese su nombre arriba para consultar sus tareas.";
+                return;
+            }
+            const res = await fetch(`/trabajador/${encodeURIComponent(nombre)}/mis-tareas`);
+            const tareas = await res.json();
+
+            if (tareas.length === 0) {
+                document.getElementById('tabla-tareas-operario').innerHTML = "<p style='color: var(--text-muted);'>No hay tareas pendientes asignadas a este operario.</p>";
+                return;
+            }
+
+            let html = `<table><tr><th>ID</th><th>Paquete</th><th>Consigna</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr>`;
+            tareas.forEach(t => {
+                const pkg = t.codigo_paquete ? `<b>${t.codigo_paquete}</b>` : '-';
+                html += `<tr>
+                    <td>#${t.id}</td>
+                    <td>${pkg}</td>
+                    <td>${t.consigna}</td>
+                    <td><span class="badge badge-${t.prioridad.toLowerCase()}">${t.prioridad}</span></td>
+                    <td><b>${t.estado}</b></td>
+                    <td>
+                        ${t.estado !== 'EN_PROCESO' ? `<button class="btn-action btn-primary" onclick="actualizarEstadoTarea(${t.id}, 'EN_PROCESO')">Iniciar</button>` : ''}
+                        <button class="btn-action btn-success" onclick="actualizarEstadoTarea(${t.id}, 'COMPLETADA')">Completar</button>
+                    </td>
+                </tr>`;
+            });
+            html += '</table>';
+            document.getElementById('tabla-tareas-operario').innerHTML = html;
+        }
+
+        async function actualizarEstadoTarea(id, nuevoEstado) {
+            await fetch(`/trabajador/tareas/${id}/actualizar-estado?nuevo_estado=${nuevoEstado}`, { method: 'PATCH' });
+            cargarTareasOperario();
+            actualizarKPIs();
+        }
+
+        async function cargarIncidencias() {
+            const res = await fetch('/supervisor/incidencias');
+            const incs = await res.json();
+            let html = `<table><tr><th>ID</th><th>Tipo</th><th>Descripción</th><th>Reportado Por</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr>`;
+            incs.forEach(i => {
+                html += `<tr>
+                    <td>#${i.id}</td>
+                    <td><b>${i.tipo}</b></td>
+                    <td>${i.descripcion}</td>
+                    <td>${i.reportada_por}</td>
+                    <td><span class="badge badge-${i.prioridad.toLowerCase()}">${i.prioridad}</span></td>
+                    <td><b>${i.estado}</b></td>
+                    <td>
+                        ${i.estado !== 'RESUELTA' ? `<button class="btn-action btn-success" onclick="cambiarEstadoIncidencia(${i.id}, 'RESUELTA')">Marcar Resuelta</button>` : '✔ Resuelta'}
+                    </td>
+                </tr>`;
+            });
+            html += '</table>';
+            document.getElementById('tabla-incidencias').innerHTML = html;
+            actualizarKPIs();
+        }
+
+        async function crearIncidencia(e) {
+            e.preventDefault();
+            const rep = document.getElementById('inc-reportada-por').value;
+            const tipo = document.getElementById('inc-tipo').value;
+            const desc = document.getElementById('inc-descripcion').value;
+            const prio = document.getElementById('inc-prioridad').value;
+
+            await fetch(`/trabajador/incidencias?reportada_por=${encodeURIComponent(rep)}&tipo=${tipo}&descripcion=${encodeURIComponent(desc)}&prioridad=${prio}`, {
+                method: 'POST'
+            });
+
+            document.getElementById('inc-descripcion').value = '';
+            cargarIncidencias();
+        }
+
+        async function cambiarEstadoIncidencia(id, estado) {
+            await fetch(`/supervisor/incidencias/${id}/estado?nuevo_estado=${estado}`, { method: 'PATCH' });
+            cargarIncidencias();
+        }
+
+        cargarTareasSupervisor();
+        actualizarKPIs();
+    </script>
+</body>
+</html>

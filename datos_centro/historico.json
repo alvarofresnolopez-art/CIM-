@@ -1,0 +1,7 @@
+{
+  "_info": "Lo aprendido de días anteriores. Más adelante se calculará solo a partir del registro de eventos.",
+  "dias_analizados": 30,
+  "retraso_medio_min": {"Madrid": 15, "Valencia": 5, "Barcelona": 0},
+  "factor_volumen": 1.08,
+  "_factor_volumen": "Llegan de media un 8 % más bultos de los que anuncian las prealertas."
+}

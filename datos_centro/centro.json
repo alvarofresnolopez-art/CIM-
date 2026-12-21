@@ -1,0 +1,67 @@
+{
+  "_info": "Datos del almacén. Cámbialos por los reales del centro.",
+  "nombre": "Centro demo Barcelona",
+  "muelles": [
+    {
+      "id": "M01",
+      "tipo": "entrada",
+      "rampa": true
+    },
+    {
+      "id": "M02",
+      "tipo": "entrada",
+      "rampa": true
+    },
+    {
+      "id": "M03",
+      "tipo": "entrada",
+      "rampa": false
+    },
+    {
+      "id": "M04",
+      "tipo": "entrada",
+      "rampa": false
+    }
+  ],
+  "mozos_por_muelle": 2,
+  "_mozos_max_por_muelle": "Si hay camiones esperando y sobra gente, el planificador puede reforzar la descarga hasta este número.",
+  "mozos_max_por_muelle": 4,
+  "_productividad": "Bultos que mueve UNA persona en una hora en cada etapa.",
+  "productividad_bultos_hora": {
+    "descarga": 120,
+    "induccion": 350,
+    "clasificacion": 250,
+    "carga": 180
+  },
+  "_desfase": "Minutos desde que un bulto se descarga hasta que llega a cada etapa.",
+  "desfase_min": {
+    "descarga": 0,
+    "induccion": 20,
+    "clasificacion": 40,
+    "carga": 90
+  },
+  "dotacion_minima": {
+    "descarga": 2,
+    "induccion": 1,
+    "clasificacion": 2,
+    "carga": 2
+  },
+  "turnos": [
+    {
+      "nombre": "Mañana",
+      "inicio": "05:00",
+      "fin": "13:00",
+      "mozos": 22
+    },
+    {
+      "nombre": "Tarde",
+      "inicio": "13:00",
+      "fin": "21:00",
+      "mozos": 14
+    }
+  ],
+  "cambio_camion_min": 10,
+  "espera_maxima_min": 20,
+  "_voluminosos_para_rampa": "A partir de cuántos voluminosos (palets) un camión debe ir a un muelle con rampa.",
+  "voluminosos_para_rampa": 10
+}

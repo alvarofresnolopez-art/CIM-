@@ -1,0 +1,13 @@
+{
+  "_info": "Camiones previstos hoy. 'centros_origen' se compara con el campo 'Centro seur' de cada envío del fichero. Si un centro tiene varios camiones, sus envíos se reparten entre ellos.",
+  "camiones": [
+    {"id": "C01", "origen": "Madrid",    "centros_origen": ["2800500"], "hora_prevista": "05:30"},
+    {"id": "C02", "origen": "Valencia",  "centros_origen": ["4600200"], "hora_prevista": "05:45"},
+    {"id": "C03", "origen": "Barcelona", "centros_origen": ["0812345"], "hora_prevista": "06:00"},
+    {"id": "C04", "origen": "Madrid",    "centros_origen": ["2800500"], "hora_prevista": "06:00"},
+    {"id": "C05", "origen": "Barcelona", "centros_origen": ["0801000"], "hora_prevista": "06:15"},
+    {"id": "C06", "origen": "Valencia",  "centros_origen": ["4600200"], "hora_prevista": "08:30"},
+    {"id": "C07", "origen": "Barcelona", "centros_origen": ["0812345"], "hora_prevista": "10:00"},
+    {"id": "C08", "origen": "Barcelona", "centros_origen": ["0801000"], "hora_prevista": "14:00"}
+  ]
+}
