@@ -25,6 +25,34 @@ pytest            # todos los tests (unos 2 segundos)
 ruff check .      # busca fallos en el código: nombres sin definir, imports sobrantes...
 ```
 
+### Pruebas de navegador
+
+En `tests/e2e/` hay pruebas que usan CIM **como una persona**: arrancan el servidor de verdad,
+abren Chromium sin ventana y hacen clic en las pantallas. Comprueban:
+
+| Prueba | Qué hace |
+|---|---|
+| Contraseña incorrecta | No deja entrar y explica por qué |
+| Cada rol entra en su pantalla | Jefe de turno, responsable y administrador en Agentes IA; operaria en su PDA; auditora en Camiones |
+| La auditora no ve lo que no debe | Ni Agentes IA ni el modo operario |
+| Las 4 pestañas del supervisor | Agentes IA, Camiones, Paquetes y Personas se abren sin errores |
+| PDA: consultar paquete | «Simular lectura» da respuesta y queda en el historial; un código que no existe avisa |
+| PDA: reportar incidencia | Tipo, foto y ENVIAR; la incidencia queda guardada en el servidor |
+| Sincronización entre puestos | El jefe de turno bloquea un muelle y otro ordenador lo ve en segundos sin recargar; una pestaña nueva también |
+| Cerrar sesión | Vuelve a la pantalla de entrada |
+
+Además, en todas se comprueba que la página no da ningún error de JavaScript.
+
+```bash
+pip install -r requirements-e2e.txt
+python -m playwright install chromium   # solo la primera vez
+pytest tests/e2e                         # unos 30 segundos
+```
+
+Si Playwright no está instalado, `pytest` se las salta y el resto funciona igual. Cuando una falla,
+se guarda una captura de lo que se veía en `tests/e2e/capturas/` (en GitHub, en la pestaña Actions,
+como «capturas-navegador»).
+
 **Regla de oro:** cada vez que se corrija un error, añadir un test que lo habría detectado.
 
 ## 2. Integración continua (CI)
@@ -32,7 +60,8 @@ ruff check .      # busca fallos en el código: nombres sin definir, imports sob
 `.github/workflows/ci.yml` hace que GitHub, cada vez que se sube un cambio:
 
 1. Pase `ruff` y todos los tests con Python 3.11, 3.12 y 3.13.
-2. Construya la imagen Docker, la arranque y compruebe que `/api/v1/salud` responde.
+2. Abra CIM en un navegador y pase las pruebas de navegador.
+3. Construya la imagen Docker, la arranque y compruebe que `/api/v1/salud` responde.
 
 El resultado aparece en la pestaña **Actions** del repositorio y como ✓ o ✗ junto a cada cambio.
 
