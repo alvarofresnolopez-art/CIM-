@@ -1,0 +1,1953 @@
+{
+ "schema_version": 2,
+ "political_events": [
+  {
+   "id": "audio_leaked",
+   "title": "Se filtra una grabación del gabinete",
+   "body": "Un medio publica fragmentos de una reunión ministerial. La oposición exige explicaciones y los periodistas piden la grabación completa.",
+   "choices": [
+    {
+     "t": "Publicar la transcripción íntegra",
+     "fx": {
+      "stability": 2,
+      "corruption": -2
+     },
+     "pop": {
+      "all": 2,
+      "Centro": 2
+     },
+     "rel": {
+      "media": 8,
+      "parties": -2
+     },
+     "pc": 1,
+     "msg": "La transparencia reduce la tensión y te da autoridad moral, aunque la oposición critica el momento elegido."
+    },
+    {
+     "t": "Comparecer y responder preguntas",
+     "pop": {
+      "all": 1
+     },
+     "rel": {
+      "media": 3,
+      "parties": 1
+     },
+     "msg": "La comparecencia contiene el desgaste y abre una nueva ronda de preguntas."
+    },
+    {
+     "t": "No hacer comentarios",
+     "fx": {
+      "stability": -2
+     },
+     "pop": {
+      "all": -2,
+      "Centro": -3
+     },
+     "rel": {
+      "media": -8,
+      "parties": 3
+     },
+     "msg": "El silencio alimenta las especulaciones, sobre todo en la capital."
+    }
+   ]
+  },
+  {
+   "id": "labor_conflict",
+   "title": "Los sindicatos anuncian movilizaciones",
+   "body": "Las organizaciones laborales denuncian la pérdida de poder adquisitivo y piden abrir una mesa de negociación.",
+   "choices": [
+    {
+     "t": "Abrir una mesa de negociación",
+     "cost": 15,
+     "fx": {
+      "stability": 3
+     },
+     "pop": {
+      "all": 1,
+      "Norte": 2
+     },
+     "rel": {
+      "unions": 10,
+      "business": -2
+     },
+     "msg": "La tensión baja, sobre todo en el Norte industrial, pero el acuerdo cuesta dinero."
+    },
+    {
+     "t": "Ofrecer un calendario gradual",
+     "cost": 5,
+     "fx": {
+      "economy": 1,
+      "stability": 1
+     },
+     "pop": {
+      "all": 1
+     },
+     "rel": {
+      "unions": 4,
+      "business": 1
+     },
+     "msg": "Ganas tiempo, pero los sindicatos esperan compromisos verificables."
+    },
+    {
+     "t": "Rechazar la petición",
+     "fx": {
+      "stability": -5,
+      "employment": -1
+     },
+     "pop": {
+      "all": -2,
+      "Norte": -4
+     },
+     "rel": {
+      "unions": -12,
+      "business": 3,
+      "parties": 2
+     },
+     "msg": "La negativa endurece el conflicto y el Norte se moviliza."
+    }
+   ]
+  },
+  {
+   "id": "investment_offer",
+   "title": "Una inversión promete crear empleo",
+   "body": "Un consorcio estudia instalar una nueva planta en el país. Solicita incentivos y garantías regulatorias.",
+   "choices": [
+    {
+     "t": "Convocar un concurso transparente",
+     "cost": 5,
+     "fx": {
+      "economy": 3,
+      "employment": 2,
+      "corruption": -2
+     },
+     "rel": {
+      "business": 3,
+      "media": 3
+     },
+     "msg": "El concurso tarda más, pero mejora la confianza en el proceso."
+    },
+    {
+     "t": "Negociar incentivos generosos",
+     "cost": 20,
+     "fx": {
+      "economy": 3,
+      "employment": 3
+     },
+     "pop": {
+      "Norte": 2
+     },
+     "rel": {
+      "business": 8,
+      "unions": -1
+     },
+     "msg": "La planta se instalará en el Norte. Cuesta dinero público, pero crea empleo."
+    },
+    {
+     "t": "Posponer la decisión",
+     "fx": {
+      "economy": -1,
+      "employment": -1
+     },
+     "rel": {
+      "business": -5
+     },
+     "msg": "La inversión queda en suspenso y el consorcio mira a otros países."
+    }
+   ]
+  },
+  {
+   "id": "coalition_crisis",
+   "title": "Un socio de coalición amenaza con romper el pacto",
+   "body": "Un partido minoritario critica una reforma y exige cambios antes de la próxima votación parlamentaria.",
+   "choices": [
+    {
+     "t": "Renegociar el acuerdo",
+     "cost": 10,
+     "fx": {
+      "stability": 5
+     },
+     "rel": {
+      "parties": 9
+     },
+     "pc": -1,
+     "msg": "La coalición se mantiene, pero has tenido que ceder capital político."
+    },
+    {
+     "t": "Ofrecer una comisión de seguimiento",
+     "cost": 4,
+     "fx": {
+      "stability": 2
+     },
+     "rel": {
+      "parties": 5
+     },
+     "msg": "La comisión aplaza el conflicto."
+    },
+    {
+     "t": "Mantener la reforma sin cambios",
+     "fx": {
+      "stability": -5
+     },
+     "pop": {
+      "all": 1
+     },
+     "rel": {
+      "parties": -10
+     },
+     "pc": 1,
+     "msg": "Tu base aplaude la firmeza, pero la mayoría parlamentaria queda tocada."
+    }
+   ]
+  },
+  {
+   "id": "public_integrity",
+   "title": "Una investigación apunta a una red de influencias ilegales",
+   "body": "La fiscalía investiga posibles irregularidades en contratos públicos. El gobierno debe decidir cómo responder.",
+   "choices": [
+    {
+     "t": "Garantizar colaboración con la justicia",
+     "fx": {
+      "corruption": -4,
+      "security": 2,
+      "stability": 1
+     },
+     "pop": {
+      "all": 2
+     },
+     "rel": {
+      "criminal": -10,
+      "media": 4
+     },
+     "msg": "La colaboración refuerza las instituciones y amplía la investigación."
+    },
+    {
+     "t": "Esperar a conocer los hechos",
+     "fx": {
+      "stability": 1
+     },
+     "rel": {
+      "criminal": -2,
+      "media": -2
+     },
+     "msg": "Evitas anticipar conclusiones, pero la opinión pública pide transparencia."
+    },
+    {
+     "t": "Atacar públicamente a los investigadores",
+     "fx": {
+      "corruption": 3,
+      "stability": -4
+     },
+     "pop": {
+      "all": -3,
+      "Centro": -2
+     },
+     "rel": {
+      "criminal": 5,
+      "media": -8
+     },
+     "msg": "La confrontación con la justicia dispara la desconfianza."
+    }
+   ]
+  },
+  {
+   "id": "housing_crisis",
+   "region": "Centro",
+   "title": "Los alquileres se disparan en la capital",
+   "body": "Miles de jóvenes se manifiestan en el Centro. Piden medidas urgentes de vivienda.",
+   "choices": [
+    {
+     "t": "Plan de vivienda pública",
+     "cost": 30,
+     "fx": {
+      "economy": 1
+     },
+     "pop": {
+      "Centro": 6,
+      "all": 1
+     },
+     "rel": {
+      "unions": 3,
+      "business": -3
+     },
+     "msg": "El plan es caro, pero la capital lo agradece."
+    },
+    {
+     "t": "Topar los alquileres",
+     "fx": {
+      "economy": -2
+     },
+     "pop": {
+      "Centro": 4
+     },
+     "rel": {
+      "business": -8,
+      "unions": 5
+     },
+     "msg": "Los inquilinos respiran; los propietarios y el empresariado protestan."
+    },
+    {
+     "t": "Dejar actuar al mercado",
+     "fx": {
+      "economy": 1
+     },
+     "pop": {
+      "Centro": -4
+     },
+     "rel": {
+      "business": 5,
+      "unions": -3
+     },
+     "msg": "Los empresarios aplauden. La calle, no."
+    }
+   ]
+  },
+  {
+   "id": "mine_closure",
+   "region": "Norte",
+   "title": "Cierra la mayor mina del Norte",
+   "body": "La empresa anuncia el cierre por pérdidas. Dos mil empleos están en el aire.",
+   "choices": [
+    {
+     "t": "Rescate con dinero público",
+     "cost": 35,
+     "pop": {
+      "Norte": 6
+     },
+     "reg": {
+      "Norte": {
+       "employment": 3
+      }
+     },
+     "rel": {
+      "unions": 8,
+      "business": -2
+     },
+     "msg": "La mina sigue abierta. El Norte respira, el tesoro sufre."
+    },
+    {
+     "t": "Plan de reconversión industrial",
+     "cost": 15,
+     "fx": {
+      "economy": 1
+     },
+     "pop": {
+      "Norte": 2
+     },
+     "reg": {
+      "Norte": {
+       "employment": 1
+      }
+     },
+     "rel": {
+      "unions": 2,
+      "business": 4
+     },
+     "msg": "Una transición ordenada: menos ruido, resultados más lentos."
+    },
+    {
+     "t": "Aceptar el cierre",
+     "pop": {
+      "Norte": -6
+     },
+     "reg": {
+      "Norte": {
+       "employment": -5,
+       "stability": -3
+      }
+     },
+     "rel": {
+      "unions": -10,
+      "business": 3
+     },
+     "msg": "El Norte se siente abandonado."
+    }
+   ]
+  },
+  {
+   "id": "port_smuggling",
+   "region": "Sur",
+   "title": "Contrabando en el puerto de Salinas",
+   "body": "La policía detecta una red de contrabando en el principal puerto del Sur. Hay funcionarios implicados.",
+   "choices": [
+    {
+     "t": "Operación policial a gran escala",
+     "cost": 12,
+     "fx": {
+      "security": 4,
+      "corruption": -2
+     },
+     "pop": {
+      "Sur": 3
+     },
+     "reg": {
+      "Sur": {
+       "stability": -2
+      }
+     },
+     "rel": {
+      "criminal": -12
+     },
+     "msg": "Golpe duro a la red. Habrá represalias, pero el Sur valora la firmeza."
+    },
+    {
+     "t": "Mirar hacia otro lado",
+     "cost": -15,
+     "fx": {
+      "corruption": 5,
+      "security": -3
+     },
+     "pop": {
+      "Sur": -1
+     },
+     "rel": {
+      "criminal": 8
+     },
+     "msg": "Los ingresos del puerto suben misteriosamente. Nadie hace preguntas... por ahora."
+    },
+    {
+     "t": "Crear una comisión parlamentaria",
+     "cost": 3,
+     "fx": {
+      "corruption": -1
+     },
+     "rel": {
+      "parties": 3,
+      "criminal": -3
+     },
+     "msg": "La comisión investigará durante meses."
+    }
+   ]
+  },
+  {
+   "id": "budget_vote",
+   "title": "Votación de los presupuestos",
+   "body": "El Parlamento debe aprobar las cuentas del año. Sin presupuestos, el gobierno queda paralizado.",
+   "choices": [
+    {
+     "t": "Presupuestos expansivos",
+     "cost": -40,
+     "fx": {
+      "debt": 6
+     },
+     "pop": {
+      "all": 2
+     },
+     "rel": {
+      "parties": -3,
+      "unions": 4
+     },
+     "msg": "Entra dinero a costa de más deuda."
+    },
+    {
+     "t": "Presupuestos de austeridad",
+     "cost": -20,
+     "fx": {
+      "economy": -1,
+      "debt": -3
+     },
+     "pop": {
+      "all": -3
+     },
+     "rel": {
+      "business": 5,
+      "unions": -6
+     },
+     "msg": "Las cuentas cuadran, pero el ajuste se nota en la calle."
+    },
+    {
+     "t": "Pactar con los partidos regionales",
+     "cost": -25,
+     "pcNeed": 2,
+     "pc": -2,
+     "pop": {
+      "Sur": 3,
+      "Norte": 3
+     },
+     "rel": {
+      "parties": 6
+     },
+     "msg": "Los regionalistas apoyan a cambio de inversiones en sus territorios."
+    }
+   ]
+  },
+  {
+   "id": "tv_debate",
+   "title": "Te invitan a un debate televisado",
+   "body": "La cadena nacional organiza un cara a cara con la líder de la oposición. Todo el país lo verá.",
+   "choices": [
+    {
+     "t": "Aceptar el debate",
+     "rel": {
+      "media": 4
+     },
+     "chance": 0.55,
+     "win": {
+      "pop": {
+       "all": 4
+      },
+      "pc": 1,
+      "msg": "Brillas en el debate. Las encuestas suben."
+     },
+     "lose": {
+      "pop": {
+       "all": -3
+      },
+      "msg": "Un mal gesto se hace viral. Pierdes el debate."
+     },
+     "msg": "Resultado incierto: puede salir muy bien o muy mal."
+    },
+    {
+     "t": "Enviar a un ministro",
+     "pop": {
+      "all": -1
+     },
+     "msg": "Una actuación discreta que no cambia nada."
+    },
+    {
+     "t": "Rechazar la invitación",
+     "pop": {
+      "Centro": -2
+     },
+     "rel": {
+      "media": -4
+     },
+     "msg": "La prensa de la capital te acusa de esconderte."
+    }
+   ]
+  }
+ ],
+ "random_events": [
+  {
+   "id": "blackout",
+   "region": "Norte",
+   "icon": "⚡",
+   "natural": false,
+   "title": "Apagón general en el Norte",
+   "body": "Una avería en la red eléctrica deja sin luz a medio millón de personas y para las fábricas.",
+   "now": {
+    "fx": {
+     "economy": -2
+    },
+    "reg": {
+     "Norte": {
+      "stability": -4,
+      "support": -2
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Generadores de emergencia",
+     "cost": 15,
+     "scale": true,
+     "pop": {
+      "Norte": 3
+     },
+     "msg": "La luz vuelve en horas. El Norte valora la rapidez."
+    },
+    {
+     "t": "Exigir responsabilidades a la eléctrica",
+     "pop": {
+      "all": 2
+     },
+     "rel": {
+      "business": -6
+     },
+     "msg": "Señalas a la compañía. Popular, aunque el empresariado se molesta."
+    },
+    {
+     "t": "Modernizar toda la red eléctrica",
+     "cost": 40,
+     "fx": {
+      "economy": 1
+     },
+     "pop": {
+      "Norte": 3
+     },
+     "flag": "grid_upgraded",
+     "msg": "Una inversión cara que hará muy improbables nuevos apagones."
+    }
+   ]
+  },
+  {
+   "id": "earthquake",
+   "region": "Sur",
+   "icon": "⚠",
+   "natural": true,
+   "severityLabel": "Magnitud",
+   "title": "Terremoto en el Sur",
+   "body": "Un seísmo sacude la costa sur. Hay edificios dañados y carreteras cortadas.",
+   "now": {
+    "fx": {
+     "economy": -2
+    },
+    "reg": {
+     "Sur": {
+      "stability": -6,
+      "employment": -3,
+      "support": -2
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Declarar zona catastrófica y reconstruir",
+     "cost": 40,
+     "scale": true,
+     "fx": {
+      "stability": 2
+     },
+     "pop": {
+      "Sur": 7
+     },
+     "msg": "La reconstrucción a gran escala devuelve la esperanza al Sur."
+    },
+    {
+     "t": "Ayudas parciales",
+     "cost": 15,
+     "scale": true,
+     "pop": {
+      "Sur": 2
+     },
+     "msg": "Ayuda suficiente para lo urgente, no para lo importante."
+    },
+    {
+     "t": "Pedir ayuda internacional",
+     "cost": 5,
+     "pop": {
+      "all": -1,
+      "Sur": 3
+     },
+     "pcNeed": 1,
+     "pc": -1,
+     "msg": "Llega ayuda exterior, aunque la oposición critica la imagen de debilidad."
+    }
+   ]
+  },
+  {
+   "id": "volcano_alert",
+   "region": "Sur",
+   "icon": "🌋",
+   "natural": false,
+   "title": "El volcán Tizón despierta",
+   "body": "Los sismógrafos registran actividad creciente bajo el volcán Tizón. Los científicos no descartan una erupción en las próximas semanas.",
+   "now": {
+    "flag": "volcano_alert"
+   },
+   "choices": [
+    {
+     "t": "Evacuar preventivamente los pueblos",
+     "cost": 20,
+     "pop": {
+      "Sur": -2
+     },
+     "flag": "evacuated",
+     "msg": "Miles de vecinos abandonan sus casas a regañadientes. Si el volcán estalla, estarán a salvo."
+    },
+    {
+     "t": "Reforzar la vigilancia científica",
+     "cost": 4,
+     "msg": "Los científicos vigilan. Si la cosa empeora, habrá poco margen."
+    },
+    {
+     "t": "Tranquilizar a la población",
+     "pop": {
+      "Sur": 1
+     },
+     "msg": "La gente se queda en casa. Esperemos que el volcán no te desmienta."
+    }
+   ]
+  },
+  {
+   "id": "eruption",
+   "region": "Sur",
+   "icon": "🌋",
+   "natural": true,
+   "severityLabel": "Índice explosivo",
+   "title": "¡Erupción del volcán Tizón!",
+   "body": "La lava avanza por las laderas del Tizón. La ceniza cubre cultivos y cierra el aeropuerto del Sur.",
+   "now": {
+    "fx": {
+     "economy": -3
+    },
+    "reg": {
+     "Sur": {
+      "stability": -8,
+      "employment": -5,
+      "support": -3
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Gran plan de reconstrucción",
+     "cost": 50,
+     "scale": true,
+     "pop": {
+      "Sur": 7
+     },
+     "msg": "Un esfuerzo nacional para levantar el Sur."
+    },
+    {
+     "t": "Ayudas directas a los afectados",
+     "cost": 20,
+     "scale": true,
+     "pop": {
+      "Sur": 3
+     },
+     "msg": "Las familias reciben ayuda, aunque las infraestructuras siguen dañadas."
+    },
+    {
+     "t": "Promocionar el turismo volcánico",
+     "cost": 8,
+     "fx": {
+      "economy": 2
+     },
+     "pop": {
+      "Sur": -4
+     },
+     "rel": {
+      "business": 6
+     },
+     "msg": "Los empresarios ven negocio. Los vecinos, frivolidad."
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "region": "Norte",
+   "icon": "🌊",
+   "natural": true,
+   "severityLabel": "Nivel de alerta",
+   "title": "Inundaciones en los valles del Norte",
+   "body": "Las lluvias torrenciales desbordan los ríos. Hay polígonos industriales anegados.",
+   "now": {
+    "reg": {
+     "Norte": {
+      "stability": -4,
+      "employment": -2,
+      "support": -1
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Desplegar al ejército para el rescate",
+     "cost": 20,
+     "scale": true,
+     "pop": {
+      "Norte": 4
+     },
+     "fx": {
+      "security": 1
+     },
+     "msg": "El rescate es rápido y visible."
+    },
+    {
+     "t": "Que paguen las aseguradoras",
+     "pop": {
+      "Norte": -3
+     },
+     "rel": {
+      "business": 3
+     },
+     "msg": "El Estado se queda al margen. Los afectados no lo olvidan."
+    },
+    {
+     "t": "Construir diques y presas",
+     "cost": 35,
+     "pop": {
+      "Norte": 2
+     },
+     "fx": {
+      "employment": 1
+     },
+     "flag": "dikes_built",
+     "msg": "Obra cara, pero el Norte quedará protegido."
+    }
+   ]
+  },
+  {
+   "id": "wildfire",
+   "region": "Sur",
+   "icon": "🔥",
+   "natural": true,
+   "severityLabel": "Hectáreas (miles)",
+   "title": "Incendio forestal descontrolado",
+   "body": "Un incendio arrasa los montes del Sur. Varios pueblos están amenazados.",
+   "now": {
+    "reg": {
+     "Sur": {
+      "stability": -3,
+      "support": -2
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Movilizar todos los medios aéreos",
+     "cost": 18,
+     "scale": true,
+     "pop": {
+      "Sur": 4
+     },
+     "msg": "El fuego se controla en dos días."
+    },
+    {
+     "t": "Confiar en bomberos locales y voluntarios",
+     "cost": 4,
+     "chance": 0.5,
+     "win": {
+      "pop": {
+       "Sur": 2
+      },
+      "msg": "Los voluntarios lo consiguen. Héroes locales."
+     },
+     "lose": {
+      "pop": {
+       "Sur": -5
+      },
+      "reg": {
+       "Sur": {
+        "employment": -2
+       }
+      },
+      "msg": "El fuego se extiende. Te acusan de tacañería."
+     },
+     "msg": "Apuesta arriesgada."
+    },
+    {
+     "t": "Investigar si fue intencionado",
+     "cost": 6,
+     "fx": {
+      "security": 2
+     },
+     "rel": {
+      "criminal": -5
+     },
+     "pop": {
+      "Sur": 1
+     },
+     "msg": "Aparecen intereses urbanísticos detrás del fuego."
+    }
+   ]
+  },
+  {
+   "id": "drought",
+   "region": "Sur",
+   "icon": "☀",
+   "natural": true,
+   "severityLabel": "Meses sin lluvia",
+   "title": "Sequía histórica en el Sur",
+   "body": "Los embalses están bajo mínimos y las cosechas peligran.",
+   "now": {
+    "reg": {
+     "Sur": {
+      "employment": -3
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Trasvase de agua desde el Norte",
+     "cost": 25,
+     "pop": {
+      "Sur": 5,
+      "Norte": -4
+     },
+     "msg": "El Sur lo celebra; el Norte se siente expoliado."
+    },
+    {
+     "t": "Ayudas a los agricultores",
+     "cost": 20,
+     "scale": true,
+     "pop": {
+      "Sur": 3
+     },
+     "rel": {
+      "unions": 2
+     },
+     "msg": "Las ayudas sostienen el campo una temporada más."
+    },
+    {
+     "t": "Restricciones de agua",
+     "fx": {
+      "economy": -1
+     },
+     "pop": {
+      "Sur": -3
+     },
+     "msg": "Medida impopular pero barata."
+    }
+   ]
+  },
+  {
+   "id": "cyberattack",
+   "region": "Centro",
+   "icon": "⌁",
+   "natural": false,
+   "title": "Un ciberataque paraliza la administración",
+   "body": "Un grupo desconocido cifra los ordenadores de los ministerios y pide un rescate.",
+   "now": {
+    "fx": {
+     "stability": -3
+    },
+    "reg": {
+     "Centro": {
+      "support": -1
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Pagar el rescate en secreto",
+     "cost": 15,
+     "fx": {
+      "corruption": 3
+     },
+     "chance": 0.6,
+     "win": {
+      "msg": "Los sistemas vuelven. Nadie se entera... de momento."
+     },
+     "lose": {
+      "pop": {
+       "all": -4
+      },
+      "rel": {
+       "media": -6
+      },
+      "msg": "Se filtra que pagaste. Escándalo."
+     },
+     "msg": "Arriesgado."
+    },
+    {
+     "t": "Restaurar desde copias de seguridad",
+     "cost": 10,
+     "fx": {
+      "stability": -1
+     },
+     "msg": "Una semana de caos administrativo, pero sin ceder al chantaje."
+    },
+    {
+     "t": "Crear una agencia de ciberseguridad",
+     "cost": 30,
+     "fx": {
+      "security": 4
+     },
+     "pop": {
+      "Centro": 2
+     },
+     "msg": "Una apuesta de futuro bien recibida en la capital."
+    }
+   ]
+  },
+  {
+   "id": "outbreak",
+   "region": "all",
+   "icon": "✚",
+   "natural": false,
+   "title": "Brote de un virus respiratorio",
+   "body": "Los hospitales registran un aumento de ingresos por un virus nuevo. Los expertos piden medidas.",
+   "now": {
+    "fx": {
+     "economy": -1,
+     "stability": -2
+    }
+   },
+   "choices": [
+    {
+     "t": "Campaña de vacunación masiva",
+     "cost": 30,
+     "pop": {
+      "all": 3
+     },
+     "msg": "La campaña frena el brote."
+    },
+    {
+     "t": "Restricciones temporales",
+     "cost": 8,
+     "fx": {
+      "economy": -4
+     },
+     "pop": {
+      "all": 1
+     },
+     "rel": {
+      "business": -4
+     },
+     "msg": "El brote se contiene, la economía lo nota."
+    },
+    {
+     "t": "Minimizar el problema",
+     "chance": 0.4,
+     "win": {
+      "pop": {
+       "all": 1
+      },
+      "msg": "El brote remite solo. Has tenido suerte."
+     },
+     "lose": {
+      "pop": {
+       "all": -5
+      },
+      "fx": {
+       "economy": -3,
+       "stability": -3
+      },
+      "msg": "El virus se extiende. Te acusan de negligencia."
+     },
+     "msg": "Te la juegas."
+    }
+   ]
+  },
+  {
+   "id": "chemical_leak",
+   "region": "Norte",
+   "icon": "☣",
+   "natural": false,
+   "title": "Fuga química en una planta del Norte",
+   "body": "Una nube tóxica obliga a confinar tres municipios. La empresa niega responsabilidades.",
+   "now": {
+    "reg": {
+     "Norte": {
+      "stability": -3,
+      "support": -1
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Cerrar la planta",
+     "reg": {
+      "Norte": {
+       "employment": -3
+      }
+     },
+     "pop": {
+      "Norte": 2,
+      "all": 1
+     },
+     "rel": {
+      "business": -6,
+      "unions": -2
+     },
+     "msg": "La seguridad es lo primero, aunque se pierden empleos."
+    },
+    {
+     "t": "Multa ejemplar a la empresa",
+     "cost": -12,
+     "pop": {
+      "Norte": 1
+     },
+     "rel": {
+      "business": -3
+     },
+     "msg": "La multa ingresa dinero en las arcas y la planta sigue operando."
+    },
+    {
+     "t": "Aceptar la versión de la empresa",
+     "pop": {
+      "Norte": -4
+     },
+     "rel": {
+      "business": 5,
+      "media": -4
+     },
+     "msg": "La prensa denuncia el encubrimiento."
+    }
+   ]
+  },
+  {
+   "id": "lithium",
+   "region": "Sur",
+   "icon": "◆",
+   "natural": false,
+   "positive": true,
+   "title": "Descubren un gran yacimiento de litio",
+   "body": "Un estudio geológico confirma reservas de litio en el Sur. Puede cambiar la economía del país.",
+   "now": {
+    "reg": {
+     "Sur": {
+      "support": 2
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Explotación pública",
+     "cost": 30,
+     "fx": {
+      "economy": 2
+     },
+     "reg": {
+      "Sur": {
+       "employment": 3
+      }
+     },
+     "flag": "lithium_income",
+     "msg": "Una empresa pública generará ingresos cada semana."
+    },
+    {
+     "t": "Concesión a una multinacional",
+     "cost": -45,
+     "fx": {
+      "economy": 1
+     },
+     "pop": {
+      "Sur": -2
+     },
+     "rel": {
+      "business": 6
+     },
+     "msg": "Ingreso inmediato y grande. El Sur desconfía."
+    },
+    {
+     "t": "Proteger la zona natural",
+     "pop": {
+      "all": 2,
+      "Sur": -1
+     },
+     "rel": {
+      "business": -4
+     },
+     "msg": "Los ecologistas celebran. El empleo puede esperar."
+    }
+   ]
+  },
+  {
+   "id": "sports_event",
+   "region": "Centro",
+   "icon": "★",
+   "natural": false,
+   "positive": true,
+   "title": "Valdoria acogerá un campeonato internacional",
+   "body": "La capital ha sido elegida sede. Llegarán miles de visitantes.",
+   "now": {
+    "treasury": 10
+   },
+   "choices": [
+    {
+     "t": "Invertir en infraestructuras",
+     "cost": 25,
+     "fx": {
+      "economy": 3,
+      "employment": 1
+     },
+     "pop": {
+      "Centro": 2
+     },
+     "msg": "Nuevas infraestructuras que quedarán para la ciudad."
+    },
+    {
+     "t": "Organización austera",
+     "cost": 5,
+     "pop": {
+      "all": 1
+     },
+     "msg": "Un evento correcto, sin grandes gastos."
+    },
+    {
+     "t": "Usarlo como escaparate del gobierno",
+     "cost": 10,
+     "pop": {
+      "all": 2
+     },
+     "rel": {
+      "media": -3
+     },
+     "pc": 1,
+     "msg": "Te haces la foto con los campeones. Los medios lo llaman propaganda."
+    }
+   ]
+  },
+  {
+   "id": "record_harvest",
+   "region": "Sur",
+   "icon": "❦",
+   "natural": false,
+   "positive": true,
+   "title": "Cosecha récord en el Sur",
+   "body": "Un año excepcional para el campo. Los almacenes están llenos.",
+   "now": {
+    "reg": {
+     "Sur": {
+      "employment": 2,
+      "support": 1
+     }
+    }
+   },
+   "choices": [
+    {
+     "t": "Impulsar las exportaciones",
+     "cost": -20,
+     "rel": {
+      "business": 4
+     },
+     "msg": "Las exportaciones llenan las arcas."
+    },
+    {
+     "t": "Bajar los precios de los alimentos",
+     "pop": {
+      "all": 3
+     },
+     "rel": {
+      "business": -2
+     },
+     "msg": "La cesta de la compra baja. Todo el país lo nota."
+    },
+    {
+     "t": "Crear una reserva estratégica",
+     "cost": 6,
+     "fx": {
+      "stability": 2
+     },
+     "msg": "Una previsión prudente ante futuras crisis."
+    }
+   ]
+  },
+  {
+   "id": "financial_crisis",
+   "region": "Centro",
+   "icon": "▼",
+   "natural": false,
+   "title": "Crisis financiera internacional",
+   "body": "La caída de un gran banco extranjero arrastra las bolsas. El principal banco de Valdoria pide ayuda.",
+   "now": {
+    "fx": {
+     "economy": -4
+    }
+   },
+   "choices": [
+    {
+     "t": "Rescatar al banco",
+     "cost": 40,
+     "rel": {
+      "business": 6
+     },
+     "pop": {
+      "all": -3
+     },
+     "msg": "El sistema financiero se salva. La gente no entiende por qué se rescata a un banco."
+    },
+    {
+     "t": "Plan de estímulo para familias",
+     "cost": 25,
+     "fx": {
+      "employment": 2
+     },
+     "pop": {
+      "all": 2
+     },
+     "msg": "El consumo aguanta."
+    },
+    {
+     "t": "No intervenir",
+     "fx": {
+      "economy": -3,
+      "employment": -2
+     },
+     "rel": {
+      "business": -4
+     },
+     "msg": "El banco cae. La recesión se agrava."
+    }
+   ]
+  }
+ ],
+ "personal_events": [
+  {
+   "id": "p_huelga_metal",
+   "title": "Tus antiguos compañeros van a la huelga",
+   "body": "La plantilla de Aceros del Norte, donde empezaste como delegado, para la fábrica. Te esperan en el piquete.",
+   "place": "unions",
+   "fid": "unions",
+   "scene": "protest",
+   "opener": "Presidente, tus compañeros del metal están en la puerta de la fábrica. Muchos te votaron porque eras uno de ellos. ¿Vas a venir o te has olvidado de dónde vienes?",
+   "choices": [
+    {
+     "t": "Ir al piquete con ellos",
+     "msg": "Te pones el chaleco del sindicato. El Norte aplaude; los empresarios, no.",
+     "rel": {
+      "unions": 10,
+      "business": -8
+     },
+     "pop": {
+      "Norte": 3
+     },
+     "fame": {
+      "cercania": 4,
+      "mano": -2
+     }
+    },
+    {
+     "t": "Mediar entre empresa y plantilla",
+     "msg": "Sientas a las dos partes. Cuesta dinero, pero la fábrica vuelve a abrir.",
+     "cost": 6,
+     "rel": {
+      "unions": 4,
+      "business": 3
+     },
+     "fx": {
+      "stability": 2
+     },
+     "fame": {
+      "mano": -2
+     }
+    },
+    {
+     "t": "Mantenerte al margen",
+     "msg": "Tus antiguos compañeros te llaman traidor en las pancartas.",
+     "rel": {
+      "unions": -10
+     },
+     "pop": {
+      "Norte": -3
+     },
+     "fame": {
+      "cercania": -4
+     }
+    }
+   ],
+   "origin": "sindicato"
+  },
+  {
+   "id": "p_video_asamblea",
+   "title": "Un vídeo de tu pasado sindical",
+   "body": "Circula un vídeo tuyo de hace años gritando contra los empresarios en una asamblea. La patronal exige que te retractes.",
+   "place": "tv",
+   "fid": "media",
+   "scene": "tv",
+   "opener": "Presidente, en este vídeo usted llama «buitres» a los empresarios. Hoy gobierna para todos. ¿Lo sigue pensando?",
+   "choices": [
+    {
+     "t": "Defender lo que dijiste",
+     "msg": "«No me arrepiento». Los tuyos se emocionan; la patronal se enfada.",
+     "rel": {
+      "unions": 6,
+      "business": -6
+     },
+     "fame": {
+      "palabra": 4,
+      "mano": 2
+     }
+    },
+    {
+     "t": "Pedir disculpas a los empresarios",
+     "msg": "La patronal lo celebra. En el sindicato no te reconocen.",
+     "rel": {
+      "business": 6,
+      "unions": -6
+     },
+     "fame": {
+      "palabra": -3,
+      "mano": -2
+     }
+    },
+    {
+     "t": "Decir que el vídeo está manipulado",
+     "msg": "Nadie se lo cree. El vídeo es auténtico y todo el mundo lo sabe.",
+     "pop": {
+      "all": -1
+     },
+     "fx": {
+      "stability": -1
+     },
+     "fame": {
+      "palabra": -6
+     }
+    }
+   ],
+   "origin": "sindicato"
+  },
+  {
+   "id": "p_socio_contrato",
+   "title": "Tu antiguo socio pide un contrato",
+   "body": "Tomás Ferrán, tu socio en la empresa de transportes, ha presentado la oferta más barata para el nuevo servicio del puerto.",
+   "place": "business",
+   "fid": "business",
+   "scene": "port",
+   "opener": "Presidente, la oferta de su antiguo socio es la más barata para el puerto. Todo el mundo sabe que fueron socios. ¿Se la damos o no?",
+   "choices": [
+    {
+     "t": "Dársela: es la más barata",
+     "msg": "Ahorras dinero, pero la prensa ya habla de amiguismo.",
+     "cost": -5,
+     "fx": {
+      "corruption": 3
+     },
+     "rel": {
+      "business": 5,
+      "media": -5
+     },
+     "fame": {
+      "limpieza": -6
+     }
+    },
+    {
+     "t": "Que decida un comité independiente",
+     "msg": "Un comité técnico decide. Más lento, pero nadie puede acusarte.",
+     "cost": 2,
+     "rel": {
+      "media": 4
+     },
+     "fame": {
+      "limpieza": 4
+     }
+    },
+    {
+     "t": "Excluir a tu socio para evitar sospechas",
+     "msg": "Tu antiguo socio no te lo perdona y los empresarios lo ven injusto.",
+     "rel": {
+      "business": -5
+     },
+     "fame": {
+      "limpieza": 2,
+      "mano": 2
+     }
+    }
+   ],
+   "origin": "empresa"
+  },
+  {
+   "id": "p_despidos_empresa",
+   "title": "Tu antigua empresa anuncia despidos",
+   "body": "La empresa que fundaste anuncia 300 despidos. Los sindicatos te señalan: «el presidente sabe muy bien cómo se hacen las cosas ahí».",
+   "place": "unions",
+   "fid": "unions",
+   "scene": "factory",
+   "opener": "Presidente, su antigua empresa va a echar a trescientas personas. Usted la fundó. ¿Va a hacer algo o va a proteger a sus amigos?",
+   "choices": [
+    {
+     "t": "Presionar a tu antigua empresa",
+     "msg": "Llamas a la dirección y paran los despidos. Los empresarios toman nota.",
+     "rel": {
+      "business": -6,
+      "unions": 6
+     },
+     "fame": {
+      "mano": 3
+     }
+    },
+    {
+     "t": "Ofrecer ayudas para salvar empleos",
+     "msg": "El Estado pone dinero y se salvan la mayoría de los puestos.",
+     "cost": 12,
+     "rel": {
+      "unions": 4,
+      "business": 4
+     },
+     "fx": {
+      "employment": 1
+     }
+    },
+    {
+     "t": "Callar: ya no es asunto tuyo",
+     "msg": "Los sindicatos te acusan de cubrir a los tuyos.",
+     "rel": {
+      "unions": -8
+     },
+     "pop": {
+      "all": -1
+     },
+     "fame": {
+      "cercania": -3
+     }
+    }
+   ],
+   "origin": "empresa"
+  },
+  {
+   "id": "p_indulto_colega",
+   "title": "Un antiguo colega te pide un indulto",
+   "body": "El juez Requena, compañero tuyo durante años, fue condenado por prevaricación y te pide un indulto.",
+   "place": "press",
+   "fid": "media",
+   "scene": "justice",
+   "opener": "Presidente, el juez Requena fue su compañero en el juzgado. Hoy le pide un indulto. ¿Va a tratarle como a un amigo o como a cualquier otro?",
+   "choices": [
+    {
+     "t": "Concederle el indulto",
+     "msg": "Tu colega sale libre. La prensa recuerda tus sermones sobre la justicia.",
+     "rel": {
+      "parties": 3,
+      "media": -8
+     },
+     "fx": {
+      "corruption": 3
+     },
+     "fame": {
+      "limpieza": -8,
+      "palabra": -2
+     }
+    },
+    {
+     "t": "Negarlo en público",
+     "msg": "«La ley es igual para todos, también para mis amigos».",
+     "rel": {
+      "media": 5
+     },
+     "fame": {
+      "limpieza": 4,
+      "mano": 2
+     }
+    },
+    {
+     "t": "Darle largas",
+     "msg": "Ni sí ni no. Tu colega se siente traicionado y la prensa sospecha.",
+     "fame": {
+      "palabra": -2
+     }
+    }
+   ],
+   "origin": "juzgado"
+  },
+  {
+   "id": "p_redes_venganza",
+   "title": "Las Redes recuerdan tus sentencias",
+   "body": "Alguien de la red del puerto te hace llegar un mensaje: no olvidan a quién metiste en la cárcel cuando eras juez.",
+   "place": "underworld",
+   "fid": "criminal",
+   "scene": "port",
+   "opener": "Usted metió a mi hermano en la cárcel cuando era juez. Ahora es presidente… y yo tengo memoria. Ponga precio a su tranquilidad.",
+   "choices": [
+    {
+     "t": "Pedir protección y seguir igual",
+     "msg": "La policía refuerza tu seguridad y la del puerto.",
+     "cost": 6,
+     "fx": {
+      "security": 2
+     },
+     "fame": {
+      "mano": 4
+     }
+    },
+    {
+     "t": "Ofrecer una tregua discreta",
+     "msg": "Bajan la presión… a cambio de mirar hacia otro lado.",
+     "rel": {
+      "criminal": 8
+     },
+     "fx": {
+      "corruption": 4
+     },
+     "fame": {
+      "limpieza": -8
+     }
+    },
+    {
+     "t": "Denunciar la amenaza en público",
+     "msg": "El país te ve plantar cara. Las Redes no se quedan quietas.",
+     "rel": {
+      "criminal": -10,
+      "media": 4
+     },
+     "fx": {
+      "security": -2
+     },
+     "fame": {
+      "mano": 4,
+      "cercania": 2
+     }
+    }
+   ],
+   "origin": "juzgado"
+  },
+  {
+   "id": "p_exclusiva_antigua",
+   "title": "Tu antiguo periódico va a por ti",
+   "body": "La redacción donde trabajaste prepara una exclusiva sobre los fallos de tu gobierno.",
+   "place": "press",
+   "fid": "media",
+   "scene": "newspaper",
+   "opener": "Presidente, fuimos compañeros, pero esto es periodismo. Publicamos el domingo. ¿Quiere dar su versión o prefiere que la escribamos nosotros?",
+   "choices": [
+    {
+     "t": "Darles una entrevista exclusiva",
+     "msg": "Das la cara con tus antiguos compañeros. La pieza sale dura, pero justa.",
+     "rel": {
+      "media": 6
+     },
+     "pop": {
+      "Centro": 1
+     },
+     "fame": {
+      "cercania": 3,
+      "limpieza": 2
+     }
+    },
+    {
+     "t": "Pedirles que esperen, por los viejos tiempos",
+     "msg": "Se lo toman fatal: «nos pide lo que siempre criticó».",
+     "rel": {
+      "media": -4
+     },
+     "fame": {
+      "limpieza": -3
+     }
+    },
+    {
+     "t": "Llamar al dueño del periódico",
+     "msg": "La exclusiva se retrasa… y en la redacción todos saben por qué.",
+     "rel": {
+      "media": -8
+     },
+     "fx": {
+      "corruption": 2
+     },
+     "fame": {
+      "mano": 3,
+      "limpieza": -4
+     }
+    }
+   ],
+   "origin": "redaccion"
+  },
+  {
+   "id": "p_fuente_protegida",
+   "title": "Te piden revelar una fuente",
+   "body": "La oposición exige que reveles quién te pasó documentos en una investigación que publicaste hace años.",
+   "place": "parliament",
+   "fid": "parties",
+   "scene": "parliament",
+   "opener": "Presidente, usted publicó documentos robados de un ministerio. El Parlamento quiere saber quién se los dio. ¿Va a colaborar?",
+   "choices": [
+    {
+     "t": "Proteger la fuente",
+     "msg": "«Un periodista no revela sus fuentes. Un presidente tampoco traiciona a quien confió en él».",
+     "rel": {
+      "media": 6,
+      "parties": -4
+     },
+     "fame": {
+      "palabra": 4
+     }
+    },
+    {
+     "t": "Revelarla para cerrar el asunto",
+     "msg": "El Parlamento se calma. Tu antigua profesión no te lo perdona.",
+     "rel": {
+      "media": -10,
+      "parties": 4
+     },
+     "fame": {
+      "palabra": -6
+     }
+    },
+    {
+     "t": "Comparecer y explicarlo",
+     "msg": "Das explicaciones sin dar nombres. Te ganas cierto respeto.",
+     "rel": {
+      "parties": 2
+     },
+     "fame": {
+      "cercania": 3
+     }
+    }
+   ],
+   "origin": "redaccion"
+  },
+  {
+   "id": "p_carretera_pueblo",
+   "title": "Tu pueblo te recuerda una promesa",
+   "body": "El pueblo del Sur donde fuiste alcalde reclama la carretera que prometiste hace diez años.",
+   "place": "parliament",
+   "fid": "parties",
+   "scene": "housing",
+   "opener": "Presidente, en su pueblo le esperan con pancartas: «La carretera que nos prometiste». Usted dirá si cumple o si eso era cosa de otro tiempo.",
+   "choices": [
+    {
+     "t": "Terminar la carretera",
+     "msg": "Cumples por fin. En el Sur te reciben como a un héroe.",
+     "cost": 15,
+     "pop": {
+      "Sur": 4
+     },
+     "rel": {
+      "parties": 2
+     },
+     "fame": {
+      "palabra": 5
+     }
+    },
+    {
+     "t": "Explicar en persona que no hay dinero",
+     "msg": "Vas al pueblo a dar la cara. No les gusta, pero te respetan.",
+     "pop": {
+      "Sur": -2
+     },
+     "fame": {
+      "palabra": -3,
+      "cercania": 2
+     }
+    },
+    {
+     "t": "Incluirla en el plan general",
+     "msg": "Una partida pequeña y una fecha lejana. Nadie queda contento.",
+     "cost": 5,
+     "fame": {
+      "palabra": 1
+     }
+    }
+   ],
+   "origin": "ayuntamiento"
+  },
+  {
+   "id": "p_concejal_imputado",
+   "title": "Un concejal de tu equipo, imputado",
+   "body": "Un concejal que trabajó contigo en el ayuntamiento está imputado por cobrar comisiones de una obra.",
+   "place": "press",
+   "fid": "media",
+   "scene": "justice",
+   "opener": "Presidente, su antiguo concejal de obras está imputado. Trabajaron juntos ocho años. ¿Usted no sabía nada?",
+   "choices": [
+    {
+     "t": "Apartarle de inmediato",
+     "msg": "Cortas por lo sano. Tu partido se queja, la prensa lo valora.",
+     "rel": {
+      "parties": -3,
+      "media": 5
+     },
+     "fame": {
+      "limpieza": 4,
+      "mano": 2
+     }
+    },
+    {
+     "t": "Defender su inocencia",
+     "msg": "Le das tu apoyo. Si es culpable, te salpicará.",
+     "rel": {
+      "parties": 4,
+      "media": -6
+     },
+     "fame": {
+      "limpieza": -4
+     }
+    },
+    {
+     "t": "Esperar a que hable la justicia",
+     "msg": "No dices nada. Parece que te escondes.",
+     "fame": {
+      "cercania": -2
+     }
+    }
+   ],
+   "origin": "ayuntamiento"
+  },
+  {
+   "id": "f_unions",
+   "title": "Tu viejo amigo te pide algo",
+   "body": "Antonio Reyes, del sindicato, viene a cobrarse el favor que te hizo.",
+   "place": "unions",
+   "fid": "unions",
+   "scene": "protest",
+   "opener": "Presidente, te ayudé cuando lo necesitabas. Ahora me toca a mí: readmite a los cuarenta despedidos de Correos. Me lo debes.",
+   "choices": [
+    {
+     "t": "Devolverle el favor",
+     "msg": "Readmites a los despedidos. Antonio no lo olvidará.",
+     "cost": 8,
+     "rel": {
+      "unions": 8
+     },
+     "fame": {
+      "palabra": 5
+     }
+    },
+    {
+     "t": "Decirle que no puedes",
+     "msg": "«Te ayudé y me das la espalda». La amistad se rompe.",
+     "rel": {
+      "unions": -10
+     },
+     "fame": {
+      "palabra": -6
+     }
+    },
+    {
+     "t": "Ofrecerle algo menor",
+     "msg": "Un plan de recolocación. Antonio lo acepta, pero sin ganas.",
+     "cost": 3,
+     "rel": {
+      "unions": 2
+     },
+     "fame": {
+      "palabra": -1
+     }
+    }
+   ],
+   "friend": "unions"
+  },
+  {
+   "id": "f_business",
+   "title": "Tu vieja amiga te pide algo",
+   "body": "Clara Montes viene a cobrarse el favor que te hizo.",
+   "place": "business",
+   "fid": "business",
+   "scene": "factory",
+   "opener": "Presidente, te eché una mano cuando lo necesitabas. Ahora quiero que mi grupo gestione la nueva línea de tren. Sin concurso.",
+   "choices": [
+    {
+     "t": "Devolverle el favor",
+     "msg": "Clara se queda la línea. La prensa huele algo raro.",
+     "rel": {
+      "business": 8,
+      "media": -4
+     },
+     "fx": {
+      "corruption": 2
+     },
+     "fame": {
+      "palabra": 5,
+      "limpieza": -3
+     }
+    },
+    {
+     "t": "Decirle que no puedes",
+     "msg": "«Así me pagas». La patronal toma nota.",
+     "rel": {
+      "business": -10
+     },
+     "fame": {
+      "palabra": -6
+     }
+    },
+    {
+     "t": "Ofrecerle un concurso con ventaja",
+     "msg": "Un concurso abierto, pero con sus condiciones. A medias.",
+     "rel": {
+      "business": 2
+     },
+     "fame": {
+      "palabra": -1,
+      "limpieza": -1
+     }
+    }
+   ],
+   "friend": "business"
+  },
+  {
+   "id": "f_media",
+   "title": "Tu viejo amigo te pide algo",
+   "body": "Marcos Vidal viene a cobrarse el favor que te hizo.",
+   "place": "press",
+   "fid": "media",
+   "scene": "newspaper",
+   "opener": "Presidente, te ayudé cuando lo necesitabas. Ahora quiero acceso exclusivo al próximo consejo de ministros. Solo mi cadena.",
+   "choices": [
+    {
+     "t": "Devolverle el favor",
+     "msg": "Marcos tiene su exclusiva. Los demás medios y partidos protestan.",
+     "rel": {
+      "media": 8,
+      "parties": -4
+     },
+     "fame": {
+      "palabra": 5
+     }
+    },
+    {
+     "t": "Decirle que no puedes",
+     "msg": "«Te hice un favor y me cierras la puerta». No lo olvidará.",
+     "rel": {
+      "media": -10
+     },
+     "fame": {
+      "palabra": -6
+     }
+    },
+    {
+     "t": "Ofrecerle una entrevista exclusiva",
+     "msg": "Una entrevista larga y en directo. Se conforma.",
+     "rel": {
+      "media": 3
+     },
+     "fame": {
+      "palabra": -1,
+      "cercania": 2
+     }
+    }
+   ],
+   "friend": "media"
+  },
+  {
+   "id": "f_parties",
+   "title": "Tu vieja amiga te pide algo",
+   "body": "Elena Soler viene a cobrarse el favor que te hizo.",
+   "place": "parliament",
+   "fid": "parties",
+   "scene": "parliament",
+   "opener": "Presidente, cuando me pediste ayuda, te la di. Ahora quiero un ministerio para mi gente. No me hagas esperar.",
+   "choices": [
+    {
+     "t": "Devolverle el favor",
+     "msg": "Elena tiene su ministerio. La calle lo ve como un reparto de sillas.",
+     "rel": {
+      "parties": 8
+     },
+     "pop": {
+      "all": -1
+     },
+     "fame": {
+      "palabra": 5,
+      "limpieza": -2
+     }
+    },
+    {
+     "t": "Decirle que no puedes",
+     "msg": "Elena se siente utilizada. Tu bancada lo nota.",
+     "rel": {
+      "parties": -10
+     },
+     "fame": {
+      "palabra": -6
+     }
+    },
+    {
+     "t": "Ofrecerle una secretaría de Estado",
+     "msg": "No es un ministerio, pero algo es algo.",
+     "rel": {
+      "parties": 3
+     },
+     "fame": {
+      "palabra": -1
+     }
+    }
+   ],
+   "friend": "parties"
+  },
+  {
+   "id": "s_pasado",
+   "title": "Alguien pregunta por tu pasado",
+   "body": "Un periodista ha encontrado documentos sobre algo que nunca has contado.",
+   "place": "press",
+   "fid": "media",
+   "scene": "newspaper",
+   "opener": "Presidente, tengo documentos que dicen que {secreto}. Publico mañana. ¿Quiere decir algo antes?",
+   "choices": [
+    {
+     "t": "Confesar y pedir perdón",
+     "msg": "Lo cuentas tú antes que nadie. Duele, pero menos.",
+     "secret": "confess"
+    },
+    {
+     "t": "Negarlo todo",
+     "msg": "Lo niegas con rotundidad. Si sale a la luz, será peor.",
+     "secret": "deny"
+    },
+    {
+     "t": "Comprar el silencio del periódico",
+     "msg": "El periódico guarda los papeles en un cajón… por ahora.",
+     "cost": 15,
+     "rel": {
+      "media": -3
+     },
+     "fame": {
+      "limpieza": -10
+     },
+     "secret": "silence"
+    }
+   ],
+   "secret": true
+  }
+ ]
+}

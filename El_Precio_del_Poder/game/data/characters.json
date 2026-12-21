@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "characters": [
+    {"id":"npc_media_01","name":"Marcos Vidal","faction_id":"media","role":"director de prensa","personality":["ambicioso","desconfiado","elocuente"],"motivation":"obtener información verificable y aumentar la influencia del medio","memory_summary":[]},
+    {"id":"npc_unions_01","name":"Antonio Reyes","faction_id":"unions","role":"secretario sindical","personality":["firme","pragmático","protector"],"motivation":"conseguir mejoras laborales verificables","memory_summary":[]},
+    {"id":"npc_business_01","name":"Clara Montes","faction_id":"business","role":"presidenta empresarial","personality":["pragmática","ambiciosa","calculadora"],"motivation":"crear condiciones estables para nuevas inversiones","memory_summary":[]},
+    {"id":"npc_parties_01","name":"Elena Soler","faction_id":"parties","role":"portavoz parlamentaria","personality":["calculadora","elocuente","competitiva"],"motivation":"aumentar la influencia legislativa de su bloque","memory_summary":[]}
+  ]
+}

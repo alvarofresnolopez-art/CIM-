@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "country": {
+    "id": "valdoria",
+    "name": "República de Valdoria",
+    "seed": 824173
+  },
+  "metrics": {
+    "support": 54,
+    "economy": 51,
+    "stability": 62,
+    "corruption": 28,
+    "employment": 58,
+    "security": 60,
+    "debt": 48
+  },
+  "factions": [
+    {
+      "id": "media",
+      "name": "Medios de comunicación",
+      "leader_id": "npc_media_01",
+      "goal": "credibilidad y acceso a información",
+      "trust": 45,
+      "influence": 78,
+      "tags": ["press", "transparency", "scandal"]
+    },
+    {
+      "id": "unions",
+      "name": "Sindicatos",
+      "leader_id": "npc_unions_01",
+      "goal": "salarios y protección laboral",
+      "trust": 58,
+      "influence": 72,
+      "tags": ["wages", "employment", "strike"]
+    }
+  ],
+  "character_example": {
+    "id": "npc_media_01",
+    "name": "Marcos Vidal",
+    "faction_id": "media",
+    "role": "director de periódico",
+    "personality": ["ambicioso", "desconfiado", "elocuente"],
+    "motivation": "obtener información verificable y aumentar la influencia del medio",
+    "trust_in_player": 35,
+    "memory_summary": [
+      "El presidente prometió publicar los datos del contrato.",
+      "La promesa sigue pendiente."
+    ]
+  },
+  "event_example": {
+    "id": "labor_conflict",
+    "title": "Los sindicatos anuncian movilizaciones",
+    "description": "Las organizaciones laborales piden abrir una mesa de negociación.",
+    "tags": ["unions", "employment", "public_pressure"],
+    "conditions": ["employment < 60"],
+    "choices": [
+      {
+        "id": "open_talks",
+        "label": "Abrir una mesa de negociación",
+        "effects": {
+          "support": 2,
+          "stability": 3,
+          "debt": 2
+        },
+        "relations": {
+          "unions": 10,
+          "business": -2
+        }
+      }
+    ]
+  }
+}

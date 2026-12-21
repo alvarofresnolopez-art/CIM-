@@ -1,0 +1,32 @@
+; Engine configuration file.
+; El Precio del Poder - versión 2.6.0
+
+config_version=5
+
+[application]
+config/name="El Precio del Poder"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+run/low_processor_mode=true
+run/low_processor_mode_sleep_usec=16000
+run/max_fps=60
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[ai]
+endpoint=""
+model=""
+ollama_url="http://127.0.0.1:11434"
+ollama_model="gemma3:1b"

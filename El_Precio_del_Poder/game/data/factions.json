@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "factions": [
+    {"id":"media","name":"Medios de comunicación","goal":"credibilidad y acceso a información","trust":45,"influence":78,"leader_id":"npc_media_01"},
+    {"id":"unions","name":"Sindicatos","goal":"salarios y protección laboral","trust":58,"influence":72,"leader_id":"npc_unions_01"},
+    {"id":"business","name":"Empresarios","goal":"inversión y estabilidad regulatoria","trust":62,"influence":80,"leader_id":"npc_business_01"},
+    {"id":"parties","name":"Partidos políticos","goal":"votos e influencia legislativa","trust":50,"influence":74,"leader_id":"npc_parties_01"},
+    {"id":"criminal","name":"Redes criminales ficticias","goal":"evitar investigaciones y conservar influencia ilegal","trust":30,"influence":42,"leader_id":"npc_criminal_01"}
+  ]
+}

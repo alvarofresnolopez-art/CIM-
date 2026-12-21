@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "regions": {
+  "Norte": {
+   "name": "Norte",
+   "population": 35,
+   "profile": "Industrial y minero",
+   "issue": "Reconversión industrial",
+   "risks": "Apagones, inundaciones y accidentes industriales",
+   "desc": "Fábricas, minas y una red eléctrica envejecida. Vota pensando en el empleo industrial: lo que agrada a los sindicatos suma aquí.",
+   "affinity": {
+    "unions": 1.6,
+    "business": 1.0,
+    "media": 0.8,
+    "parties": 1.0
+   },
+   "crime": 0.7,
+   "support": 49,
+   "employment": 61,
+   "stability": 58
+  },
+  "Centro": {
+   "name": "Centro",
+   "population": 40,
+   "profile": "Capital urbana y de servicios",
+   "issue": "Vivienda y transporte",
+   "risks": "Ciberataques y crisis financieras",
+   "desc": "La capital concentra medios, empresas y poder. Muy sensible a los escándalos y a la relación con la prensa y el empresariado.",
+   "affinity": {
+    "unions": 0.8,
+    "business": 1.4,
+    "media": 1.5,
+    "parties": 1.2
+   },
+   "crime": 0.6,
+   "support": 57,
+   "employment": 56,
+   "stability": 64
+  },
+  "Sur": {
+   "name": "Sur",
+   "population": 25,
+   "profile": "Agrícola, costero y volcánico",
+   "issue": "Empleo estacional",
+   "risks": "Terremotos, volcán Tizón, sequías e incendios",
+   "desc": "Campo, turismo y un volcán activo. Las redes criminales tienen más arraigo y el empleo depende de la temporada.",
+   "affinity": {
+    "unions": 1.0,
+    "business": 0.9,
+    "media": 0.7,
+    "parties": 0.9
+   },
+   "crime": 1.5,
+   "support": 52,
+   "employment": 48,
+   "stability": 55
+  }
+ }
+}

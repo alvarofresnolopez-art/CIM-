@@ -1,0 +1,66 @@
+# Diagramas editables — El Precio del Poder
+
+## 1. Vista general del juego
+```mermaid
+flowchart TD
+    P[Presidente / jugador]
+    P --> M[Medios]
+    P --> S[Sindicatos]
+    P --> E[Empresarios]
+    P --> F[Partidos]
+    P --> C[Ciudadanía]
+    P --> J[Justicia y seguridad]
+    P --> O[Organizaciones criminales ficticias]
+    P --> I[Organismos internacionales]
+    M <--> F
+    S <--> E
+    E <--> F
+    C <--> F
+    J <--> O
+    M <--> O
+```
+
+## 2. Bucle semanal
+```mermaid
+flowchart TD
+    A[Comienza semana] --> B[Informe y acontecimiento]
+    B --> C[Consultar mapa e indicadores]
+    C --> D[Elegir hasta 2 acciones]
+    D --> E[Resolver decisiones]
+    E --> F[Actualizar facciones y país]
+    F --> G{¿Semana 4 completada?}
+    G -->|No| H[Generar siguiente semana]
+    H --> A
+    G -->|Sí| I[Balance final del mandato]
+```
+
+## 3. Arquitectura técnica
+```mermaid
+flowchart TD
+    UI[Interfaz Godot 2D] --> GC[Game Controller]
+    GC --> GS[Game State / Simulator]
+    GS --> FS[Faction System]
+    GS --> EG[Event Generator]
+    GS --> CM[Country Metrics]
+    GS --> SM[Save Manager]
+    GC --> AI[AI Adapter opcional]
+    AI --> LLM[Proveedor de lenguaje]
+    LLM --> AI
+    AI --> GC
+    GC --> UI
+```
+
+## 4. Flujo de IA segura
+```mermaid
+flowchart TD
+    A[Texto del jugador] --> B[Reglas y simulador]
+    B --> C[Actualizar estado autorizado]
+    C --> D[Preparar contexto ficticio]
+    D --> E{Proveedor conectado?}
+    E -->|No| F[Respuesta procedural]
+    E -->|Sí| G[Generación de texto]
+    G --> H[Validar formato y longitud]
+    H -->|Válido| I[Mostrar texto]
+    H -->|Inválido o error| F
+    F --> I
+```
