@@ -1,5 +1,5 @@
 """Utilidades de pixel art: paleta, fuente 5x7, tramados y guardado."""
-from PIL import Image, ImageDraw
+from PIL import Image
 import random
 
 P = {
