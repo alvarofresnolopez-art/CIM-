@@ -143,7 +143,7 @@
 
       return html`
       ${cabecera({
-        eyebrow: 'Pestaña 2 de 4', titulo: 'Camiones',
+        eyebrow: 'Pestaña 3 de 5', titulo: 'Camiones',
         sub: 'Los camiones que llegan hoy, de dónde vienen y cuántos paquetes traen. Abre la cartera de un camión para ver todos sus paquetes.',
       })}
       <div class="kpis cm-kpis">

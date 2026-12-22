@@ -107,7 +107,7 @@
 
       return html`
       ${cabecera({
-        eyebrow: 'Pestaña 4 de 4', titulo: 'Personas',
+        eyebrow: 'Pestaña 5 de 5', titulo: 'Personas',
         sub: 'Quién está disponible ahora, quién está ocupado y con qué, y si cada zona tiene la gente que necesita para la próxima hora. ' + tr.etiqueta + '.',
       })}
       <div class="kpis pe-kpis">

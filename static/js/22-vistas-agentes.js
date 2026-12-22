@@ -354,7 +354,7 @@
       const kpi = (lbl, v, d, alerta) => html`<div class="${cls('kpi', alerta && 'alerta')}"><span class="lbl">${lbl}</span><span class="v num">${v}</span><span class="d">${d}</span></div>`;
       return html`
       ${cabecera({
-        eyebrow: 'Pestaña 1 de 4', titulo: 'Agentes IA',
+        eyebrow: 'Pestaña 2 de 5', titulo: 'Agentes IA',
         sub: 'Los agentes trabajan aquí: el asistente propone, el revisor comprueba que nada empeore un problema previsto y, si la aprueba, pone la tarea al mozo. Si duda, decides tú. Debajo, el plan del día de muelles y mozos.',
       })}
       <div class="kpis ag-kpis">

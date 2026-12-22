@@ -21,8 +21,9 @@ Copia el contenido de esta carpeta encima de tu carpeta CIM (acepta reemplazar).
 | static/js/23-vistas-paquetes-muelles.js | Pestaña 2 «Paquetes»: muelles de entrada y paquetes con su muelle y camión |
 | static/js/24-vistas-personas.js | Pestaña 3 «Personas»: disponibilidad y estado de cada persona, cobertura por zona |
 | static/js/26-vistas-camiones.js | Pestaña «Camiones»: camiones del día con sus paquetes y la cartera de cada uno |
-| static/js/25-menu.js | Supervisor: 4 pestañas (Agentes IA, Camiones, Paquetes y Personas). Operario: su terminal y su menú original, como al principio |
-| static/js/12-shell.js | Menú lateral con el botón «Modo operario»; al entrar, el supervisor ve la pestaña 1 y el operario su terminal |
+| static/js/27-vista-general.js | Pestaña «General»: panel del centro (hoy y, con permiso de analítica, 7, 14 o 30 días) |
+| static/js/25-menu.js | Supervisor: 5 pestañas (General, Agentes IA, Camiones, Paquetes y Personas). Operario: su terminal y su menú original, como al principio |
+| static/js/12-shell.js | Menú lateral con el botón «Modo operario»; al entrar, el supervisor ve «Agentes IA» y el operario su terminal |
 | static/index.html | Carga los dos scripts anteriores |
 
 ## Probar (terminal de VS Code, dentro de CIM)
