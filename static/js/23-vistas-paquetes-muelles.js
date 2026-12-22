@@ -96,7 +96,7 @@
 
       return html`
       ${cabecera({
-        eyebrow: 'Pestaña 3 de 4', titulo: 'Paquetes y muelles',
+        eyebrow: 'Pestaña 4 de 5', titulo: 'Paquetes y muelles',
         sub: 'Por qué muelle ha entrado cada paquete, en qué camión, dónde está ahora y a dónde va. Pulsa un muelle para ver solo los paquetes de su camión.',
       })}
       <div class="kpis pq-kpis">

@@ -285,6 +285,7 @@
     const pw = W - ml - mr, ph = H - mt - mb;
     const maxV = Math.max(1, ...datos.map((d) => Math.max(d.v || 0, d.v2 || 0)));
     const e = escala(maxV);
+    if (o.entero && e.paso % 1) { e.paso = Math.ceil(e.paso); e.max = Math.ceil(maxV / e.paso) * e.paso; } // cantidades pequeñas: sin medias unidades en el eje
     const n = datos.length;
     const bw = Math.min(24, (pw / n) * 0.62);
     const x = (i) => ml + (pw / n) * (i + 0.5);
